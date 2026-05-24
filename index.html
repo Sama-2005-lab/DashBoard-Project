@@ -1,0 +1,145 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMA — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="tip"></div>
+<div class="bg-canvas">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+</div>
+<div class="grain"></div>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">✦</div>
+      <div class="logo-name">SAMA</div>
+    </div>
+    <div class="nav-grp">
+      <div class="nav-lbl">Overview</div>
+      <div class="nav-item active"><span class="nav-ico">◈</span> Dashboard</div>
+      <div class="nav-item"><span class="nav-ico">📈</span> Analytics</div>
+      <div class="nav-item"><span class="nav-ico">🛍️</span> Sales <span class="nav-badge">3</span></div>
+    </div>
+    <div class="nav-grp">
+      <div class="nav-lbl">Manage</div>
+      <div class="nav-item"><span class="nav-ico">👥</span> Users</div>
+      <div class="nav-item"><span class="nav-ico">📁</span> Projects</div>
+      <div class="nav-item"><span class="nav-ico">🔔</span> Alerts <span class="nav-badge">7</span></div>
+      <div class="nav-item"><span class="nav-ico">⚙️</span> Settings</div>
+    </div>
+    <div class="nav-grp">
+      <div class="nav-lbl">Reports</div>
+      <div class="nav-item"><span class="nav-ico">📊</span> Monthly</div>
+      <div class="nav-item"><span class="nav-ico">📋</span> Export</div>
+    </div>
+    <div class="sb-user">
+      <div class="s-av">S</div>
+      <div><div class="s-name">Sama Taher</div><div class="s-role">Admin · BUA</div></div>
+      <div class="s-online"></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="header">
+      <div>
+        <div class="greeting">
+          <span class="sub">Welcome back ✨</span>
+          Good morning, <span class="name">Sama</span>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div id="liveDate">—</div>
+        <button class="btn btn-ghost">↓ Export</button>
+        <button class="btn btn-primary">+ New Report</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi kpi-a">
+        <div class="kpi-top"><div class="kpi-lbl">Total Revenue</div><div class="kpi-ic">💸</div></div>
+        <div class="kpi-val" id="kv1">$0</div>
+        <div class="kpi-trend up">↑ 12.4% <span class="tl">vs last month</span></div>
+      </div>
+      <div class="kpi kpi-b">
+        <div class="kpi-top"><div class="kpi-lbl">Active Users</div><div class="kpi-ic">👤</div></div>
+        <div class="kpi-val" id="kv2">0</div>
+        <div class="kpi-trend up">↑ 8.1% <span class="tl">vs last month</span></div>
+      </div>
+      <div class="kpi kpi-c">
+        <div class="kpi-top"><div class="kpi-lbl">Conversion</div><div class="kpi-ic">🎯</div></div>
+        <div class="kpi-val" id="kv3">0%</div>
+        <div class="kpi-trend dn">↓ 1.2% <span class="tl">vs last month</span></div>
+      </div>
+      <div class="kpi kpi-d">
+        <div class="kpi-top"><div class="kpi-lbl">New Orders</div><div class="kpi-ic">📦</div></div>
+        <div class="kpi-val" id="kv4">0</div>
+        <div class="kpi-trend up">↑ 22.7% <span class="tl">vs last month</span></div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row2">
+      <div class="gc">
+        <div class="gc-hd">
+          <div><div class="gc-title">Revenue Overview</div><div class="gc-sub">Monthly comparison · 2026</div></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="leg-row2">
+              <div class="leg2"><div class="leg2-dot" style="background:var(--rose)"></div>Current</div>
+              <div class="leg2"><div class="leg2-dot" style="background:var(--violet)"></div>Previous</div>
+            </div>
+            <div class="chip">2026</div>
+          </div>
+        </div>
+        <div class="bchart" id="barchart"></div>
+      </div>
+      <div class="gc">
+        <div class="gc-hd"><div><div class="gc-title">Traffic Sources</div><div class="gc-sub">By channel</div></div></div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 130 130" width="148" height="148" style="overflow:visible">
+            <circle cx="65" cy="65" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="16"/>
+            <g id="donutG"></g>
+            <text x="65" y="60" text-anchor="middle" fill="var(--rose)" font-family="Playfair Display" font-size="20" font-weight="900">68%</text>
+            <text x="65" y="76" text-anchor="middle" fill="var(--muted)" font-family="Outfit" font-size="10">organic</text>
+          </svg>
+          <div class="d-legs" id="donutLeg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row3">
+      <div class="gc">
+        <div class="gc-hd">
+          <div><div class="gc-title">Recent Activity</div><div class="gc-sub">Live updates</div></div>
+          <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px">See all</button>
+        </div>
+        <div class="act-list">
+          <div class="act-item"><div class="act-ic" style="background:rgba(255,107,157,.12)">🛒</div><div style="flex:1"><div class="act-t">New order #4821</div><div class="act-s">Abdullah M. · $149.00</div></div><div class="act-time">2m ago</div></div>
+          <div class="act-item"><div class="act-ic" style="background:rgba(6,214,160,.12)">✅</div><div style="flex:1"><div class="act-t">Payment confirmed</div><div class="act-s">Order #4819 · $320.00</div></div><div class="act-time">11m ago</div></div>
+          <div class="act-item"><div class="act-ic" style="background:rgba(199,125,255,.12)">👤</div><div style="flex:1"><div class="act-t">New user registered</div><div class="act-s">shrouk@example.com</div></div><div class="act-time">34m ago</div></div>
+          <div class="act-item"><div class="act-ic" style="background:rgba(255,209,102,.12)">⚠️</div><div style="flex:1"><div class="act-t">Low stock alert</div><div class="act-s">SKU-2291 · 3 left</div></div><div class="act-time">1h ago</div></div>
+          <div class="act-item"><div class="act-ic" style="background:rgba(255,107,157,.12)">📊</div><div style="flex:1"><div class="act-t">Monthly report ready</div><div class="act-s">April 2026 · PDF</div></div><div class="act-time">3h ago</div></div>
+        </div>
+      </div>
+      <div class="gc">
+        <div class="gc-hd"><div><div class="gc-title">Project Progress</div><div class="gc-sub">Q2 2026 targets</div></div><div class="chip">Q2</div></div>
+        <div class="prog-list" id="progList"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
